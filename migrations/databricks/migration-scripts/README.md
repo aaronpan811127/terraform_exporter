@@ -1,0 +1,10 @@
+Folder Contents:
+- `api-examples`: examples of auth, cluster, and other apis
+- `cli-lib.py`: DatabricksAPI class and various Services for some of the REST APIs
+- `clone.clusters.py`: extracts clusters and libraries (both setup, and dbfs files) from one workspace intp python session, and finally creates them on the other, using `cli-lib.py` wrappers. Displays mapping of cluster ids between source-destination workspaces. Script is indempotent.
+- `clone.notebooks.py`: extracts (.dbc) notebooks folder per folder (with possibility of going into subfolders if certain folders are above 10MB limit), and imports .dbc into other workspace. Script as of this commit is not indempotent.
+- `clone.secret-scopes.py`: extracts Azure (AWS not supported) secret scopes poiting to AKV, and creates new secret scope in other workspace having the same configuration. Script is indempotent. Uses `azure-cli` for login, using user AAD so that scopes can be created in destination workspace (azure limitation)
+- `clone.users.py`: extracts users, groups and spns from one workspace, and creates them on the other. Handles group membership cloning as well. Does not handle group entiltelments. 
+- `create-kevault-keys.py`: mass azure key vault key creation based on user supplied list of scopes, key names and key vaules. Can be used to mass create storage url, or other potentially not so secret values.
+- `mount-lib.py`: Azure ADLS Gen1 and Gen2 mount library (does not handle blob, nor AWS s3). 
+- `mount-mater.py`: Uses input spreadsheet in excel format (can be any valid pandas df). Performs validation if mount is ok (read + write + storage location check) and only remounts if mount is not yet correctly mounted. Uses multi threading to perform remounts, hence it is fast. Outputs mount results along with passed/failed validation tests in dataframe.

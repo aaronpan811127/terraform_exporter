@@ -1,0 +1,2 @@
+databricks_directory. path=/Users/03c2b43a-7140-4b01-a733-49e4f41ac5af
+databricks_directory. path=/Users/awsdatabricks@ithaka.org
